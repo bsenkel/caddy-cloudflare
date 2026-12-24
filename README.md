@@ -17,3 +17,4 @@ Built with `xcaddy` on top of the official Caddy builder image.
 docker pull ghcr.io/bsenkel/caddy-cloudflare:latest
 # or
 podman pull ghcr.io/bsenkel/caddy-cloudflare:latest
+```
