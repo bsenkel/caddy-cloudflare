@@ -7,7 +7,7 @@ Built with `xcaddy` on top of the official Caddy builder image.
 ## Features
 
 - Cloudflare DNS-01 challenge support (wildcard certificates possible)
-- Multi-arch (amd64 + arm64)
+- Platform: linux/amd64
 - Automatic rebuilds (weekly + on push)
 - Based on the official Caddy image
 
