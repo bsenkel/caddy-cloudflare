@@ -1,0 +1,27 @@
+name: Check for new version of Caddy
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 4 * * *'
+
+permissions:
+  actions: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compare versions and trigger build
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IMAGE: ghcr.io/${{ github.repository }}:latest
+        run: |
+          official=$(docker run --rm caddy:2 caddy version | cut -d' ' -f1)
+          mine=$(docker run --rm "$IMAGE" caddy version | cut -d' ' -f1)
+          echo "Official: $official, own image: $mine"
+
+          if [ "$official" != "$mine" ]; then
+            gh workflow run build-caddy.yml --repo "$GITHUB_REPOSITORY" --ref main
+          fi
