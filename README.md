@@ -22,6 +22,7 @@ podman pull ghcr.io/bsenkel/caddy-cloudflare:latest
 ## Tags
 
 - `latest`: most recent build
+- `<version>` (e.g. `2.11.9`): last build of that Caddy version
 - `YYYYMMDD` (e.g. `20261225`): last build of that day, useful for rollbacks
 - `sha-<commit>`: last build of that commit
 
