@@ -67,15 +67,6 @@ Then run step 4 again. This only replaces the container, your configuration and 
 
 Save the whole `/srv/docker/caddy` folder and keep the backup safe, because `data` contains your private keys. The API token is not part of the folder, so store it separately.
 
-## Tags
-
-| Tag | Image |
-|---|---|
-| `latest` | most recent build |
-| `2.11.9` | last build of that Caddy version |
-| `20261225` | last build of that day, useful for rollbacks |
-| `sha-9891c94` | last build of that commit |
-
 ## License
 
 [Apache 2.0](LICENSE)
