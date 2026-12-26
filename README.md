@@ -1,8 +1,8 @@
 # Caddy with Cloudflare DNS Plugin
 
-Custom Caddy Docker image with the [caddy-dns/cloudflare](https://github.com/caddy-dns/cloudflare) plugin for DNS-01 ACME challenges.
+Custom [Caddy](https://github.com/caddyserver/caddy) Docker image with the [caddy-dns/cloudflare](https://github.com/caddy-dns/cloudflare) plugin for DNS-01 ACME challenges.
 
-Built with `xcaddy` on top of the official Caddy builder image.
+Built with [`xcaddy`](https://github.com/caddyserver/xcaddy) on top of the [official Caddy builder image](https://hub.docker.com/_/caddy).
 
 ## Features
 
