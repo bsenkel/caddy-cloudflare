@@ -31,12 +31,24 @@ This example keeps everything in `/srv/docker/caddy`, but any folder works.
    }
    ```
 
-4. Start the container:
+4. Create `/srv/docker/caddy/caddy.env` with your token:
+
+   ```
+   CF_API_TOKEN=your-token
+   ```
+
+   Make it readable for root only:
 
    ```bash
-   docker run -d --name caddy --restart unless-stopped \
+   sudo chmod 600 /srv/docker/caddy/caddy.env
+   ```
+
+5. Start the container:
+
+   ```bash
+   sudo docker run -d --name caddy --restart unless-stopped \
      -p 80:80 -p 443:443 -p 443:443/udp \
-     -e CF_API_TOKEN=your-token \
+     --env-file /srv/docker/caddy/caddy.env \
      -v /srv/docker/caddy/conf:/etc/caddy:ro \
      -v /srv/docker/caddy/data:/data \
      -v /srv/docker/caddy/config:/config \
@@ -61,11 +73,11 @@ docker stop caddy
 docker rm caddy
 ```
 
-Then run step 4 again. This only replaces the container, your configuration and certificates stay in `/srv/docker/caddy`.
+Then run step 5 again. This only replaces the container, your configuration and certificates stay in `/srv/docker/caddy`.
 
 ### Backup
 
-Save the whole `/srv/docker/caddy` folder and keep the backup safe, because `data` contains your private keys. The API token is not part of the folder, so store it separately.
+Save the whole `/srv/docker/caddy` folder and keep the backup safe, because it contains your API token and private keys.
 
 ## License
 
