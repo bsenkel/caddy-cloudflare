@@ -60,7 +60,7 @@ This example keeps everything in `/srv/docker/caddy`, but any folder works.
 Reload it without downtime:
 
 ```bash
-docker exec -w /etc/caddy caddy caddy reload
+sudo docker exec -w /etc/caddy caddy caddy reload
 ```
 
 ### Updating
@@ -68,9 +68,9 @@ docker exec -w /etc/caddy caddy caddy reload
 Pull the new image and remove the old container:
 
 ```bash
-docker pull ghcr.io/bsenkel/caddy-cloudflare:latest
-docker stop caddy
-docker rm caddy
+sudo docker pull ghcr.io/bsenkel/caddy-cloudflare:latest
+sudo docker stop caddy
+sudo docker rm caddy
 ```
 
 Then run step 5 again. This only replaces the container, your configuration and certificates stay in `/srv/docker/caddy`.
